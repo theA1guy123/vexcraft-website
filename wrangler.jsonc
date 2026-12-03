@@ -1,0 +1,22 @@
+{
+  // Website + live status check, on Cloudflare Workers (free plan).
+  "name": "vexcraft-website",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-19",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    // Only /api/* runs code; everything else is plain static files.
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  },
+  // Serve the site at vexcraft.win and www.vexcraft.win.
+  // play.vexcraft.win goes through a Cloudflare Tunnel to the game server.
+  "routes": [
+    { "pattern": "vexcraft.win", "custom_domain": true },
+    { "pattern": "www.vexcraft.win", "custom_domain": true }
+  ]
+}
